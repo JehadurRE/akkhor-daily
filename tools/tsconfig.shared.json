@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["WebWorker", "ES2023"],
+
+    "outDir": "../dist/types/shared",
+
+    "tsBuildInfoFile": "../dist/types/shared/tsconfig.tsbuildinfo",
+
+    "rootDir": "../src/shared",
+
+    // The unit test (game.test.ts) runs under node --test with type
+    // stripping, not under tsc --build (it needs node:test types and
+    // explicit .ts import extensions). Keep it out of the composite build.
+    "allowImportingTsExtensions": true,
+    "emitDeclarationOnly": true
+  },
+  "include": ["../src/shared/**/*"],
+  "exclude": ["../src/shared/**/*.test.ts"]
+}

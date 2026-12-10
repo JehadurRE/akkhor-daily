@@ -1,0 +1,72 @@
+@import 'tailwindcss';
+
+:root {
+  --akkhor-teal: #0f4c4c;
+  --akkhor-teal-deep: #0a3636;
+  --akkhor-terracotta: #c4552d;
+  --akkhor-amber: #e9a426;
+  --akkhor-cream: #fbf6ec;
+  --akkhor-ink: #1e2a24;
+}
+
+html,
+body {
+  font-family:
+    'Noto Sans Bengali', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--akkhor-cream);
+  color: var(--akkhor-ink);
+}
+
+@keyframes akkhor-pop {
+  0% {
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes akkhor-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes akkhor-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.akkhor-pop {
+  animation: akkhor-pop 0.18s ease-out;
+}
+
+.akkhor-shake {
+  animation: akkhor-shake 0.4s ease-in-out;
+}
+
+.akkhor-fade-up {
+  animation: akkhor-fade-up 0.35s ease-out;
+}
